@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'Évaluation - Portail de Suivi des Monographies</title>
+    
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="examinateur-dashboard.html">
+                <i class="bi bi-book"></i> Portail Monographies
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            <i class="bi bi-person-circle"></i> 
+                            <span id="userName">Examinateur</span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="examinateur-dashboard.html">
+                            <i class="bi bi-arrow-left"></i> Retour au dashboard
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-pencil-square"></i> Formulaire d'Évaluation
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Monographie Info -->
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h6>Informations sur la monographie</h6>
+                                <div id="monographieInfo">
+                                    <p class="text-muted">Chargement des informations...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Evaluation Form -->
+                        <form id="evaluationForm">
+                            <input type="hidden" id="monographieId" name="monographie_id">
+                            <input type="hidden" id="scoreFinal" name="score_final">
+                            
+                            <h5 class="mb-4">Grille d'évaluation</h5>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="structure" class="form-label">Structure et organisation</label>
+                                <input type="range" class="form-range evaluation-range" id="structure" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Organisation du plan, enchaînement logique des parties</small>
+                                    <span id="structureValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="contenu" class="form-label">Contenu et pertinence</label>
+                                <input type="range" class="form-range evaluation-range" id="contenu" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Qualité du contenu, pertinence par rapport au sujet</small>
+                                    <span id="contenuValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="methodologie" class="form-label">Méthodologie</label>
+                                <input type="range" class="form-range evaluation-range" id="methodologie" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Rigueur scientifique, méthodes de recherche</small>
+                                    <span id="methodologieValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="originalite" class="form-label">Originalité et innovation</label>
+                                <input type="range" class="form-range evaluation-range" id="originalite" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Caractère innovant, apport personnel</small>
+                                    <span id="originaliteValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="presentation" class="form-label">Présentation et style</label>
+                                <input type="range" class="form-range evaluation-range" id="presentation" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Qualité de la rédaction, présentation générale</small>
+                                    <span id="presentationValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <div class="evaluation-criteria">
+                                <label for="bibliographie" class="form-label">Bibliographie et sources</label>
+                                <input type="range" class="form-range evaluation-range" id="bibliographie" min="0" max="20" value="10" step="0.5">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">Qualité et pertinence des sources bibliographiques</small>
+                                    <span id="bibliographieValue" class="badge bg-primary">10/20</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Score Final Display -->
+                            <div class="card bg-primary text-white mb-4">
+                                <div class="card-body text-center">
+                                    <h5 class="mb-2">Note finale</h5>
+                                    <h1 id="scoreFinalDisplay" class="display-4">0/20</h1>
+                                    <p class="mb-0">Moyenne des critères ci-dessus</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Remarques -->
+                            <div class="mb-4">
+                                <label for="remarques" class="form-label">Remarques et commentaires détaillés</label>
+                                <textarea class="form-control" id="remarques" name="remarques" rows="8" 
+                                          placeholder="Entrez vos remarques détaillées, points forts, points à améliorer, suggestions..."></textarea>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="d-flex justify-content-between">
+                                <a href="examinateur-dashboard.html" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Annuler
+                                </a>
+                                <button type="button" class="btn btn-success btn-lg" onclick="submitEvaluation()">
+                                    <i class="bi bi-check-circle"></i> Soumettre l'évaluation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Portail de Suivi des Monographies</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Vérifier l'authentification
+        checkAuth('examinateur');
+        
+        // Récupérer l'ID de la monographie depuis l'URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const monographieId = urlParams.get('id');
+        
+        if (!monographieId) {
+            alert('Aucune monographie spécifiée.');
+            window.location.href = 'examinateur-dashboard.html';
+        }
+        
+        document.getElementById('monographieId').value = monographieId;
+        
+        // Charger les informations de la monographie
+        fetch(`${API_BASE_URL}/monographies/${monographieId}`, {
+            headers: {
+                'Authorization': `Bearer ${getToken()}`,
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('monographieInfo').innerHTML = `
+                <table class="table table-sm mb-0">
+                    <tr>
+                        <td><strong>Étudiant:</strong></td>
+                        <td>${data.etudiant.nom} ${data.etudiant.prenom} (${data.etudiant.promo || '-'})</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Titre:</strong></td>
+                        <td>${data.titre}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Résumé:</strong></td>
+                        <td>${data.resume || 'Non renseigné'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Directeur:</strong></td>
+                        <td>${data.nom_directeur || 'Non renseigné'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Date de dépôt:</strong></td>
+                        <td>${new Date(data.date_depot).toLocaleDateString('fr-FR')}</td>
+                    </tr>
+                </table>
+            `;
+        })
+        .catch(error => {
+            console.error('Erreur lors du chargement des informations:', error);
+            document.getElementById('monographieInfo').innerHTML = `
+                <p class="text-danger">Erreur lors du chargement des informations de la monographie.</p>
+            `;
+        });
+        
+        // Configurer les sliders
+        document.querySelectorAll('.evaluation-range').forEach(slider => {
+            slider.addEventListener('input', function() {
+                updateRangeValue(this);
+                calculateTotalScore();
+            });
+        });
+        
+        function updateRangeValue(slider) {
+            const valueDisplay = document.getElementById(`${slider.id}Value`);
+            if (valueDisplay) {
+                valueDisplay.textContent = `${slider.value}/20`;
+            }
+        }
+        
+        function calculateTotalScore() {
+            const sliders = document.querySelectorAll('.evaluation-range');
+            let total = 0;
+            let count = 0;
+            
+            sliders.forEach(slider => {
+                total += parseFloat(slider.value);
+                count++;
+            });
+            
+            const average = count > 0 ? (total / count).toFixed(2) : 0;
+            document.getElementById('scoreFinalDisplay').textContent = `${average}/20`;
+            document.getElementById('scoreFinal').value = average;
+        }
+        
+        // Initialiser les valeurs
+        document.querySelectorAll('.evaluation-range').forEach(slider => {
+            updateRangeValue(slider);
+        });
+        calculateTotalScore();
+        
+        // Soumettre l'évaluation
+        function submitEvaluation() {
+            const remarques = document.getElementById('remarques').value;
+            const scoreFinal = document.getElementById('scoreFinal').value;
+            
+            if (!remarques.trim()) {
+                alert('Veuillez entrer des remarques.');
+                return;
+            }
+            
+            // Construire la grille JSON
+            const grilleJson = {};
+            document.querySelectorAll('.evaluation-range').forEach(slider => {
+                grilleJson[slider.id] = parseFloat(slider.value);
+            });
+            
+            fetch(`${API_BASE_URL}/monographies/${monographieId}/evaluer`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${getToken()}`,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    grille_json: grilleJson,
+                    score_final: scoreFinal,
+                    remarques: remarques
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Évaluation enregistrée avec succès!');
+                window.location.href = 'examinateur-dashboard.html';
+            })
+            .catch(error => {
+                console.error('Erreur lors de l\'évaluation:', error);
+                alert('Erreur lors de l\'enregistrement de l\'évaluation.');
+            });
+        }
+        
+        // Afficher le nom de l'utilisateur
+        const user = getUser();
+        if (user) {
+            document.getElementById('userName').textContent = `${user.prenom} ${user.nom}`;
+        }
+    </script>
+</body>
+</html>
